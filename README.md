@@ -1,5 +1,20 @@
 # dsh-plugin-session-cascade-delete
 
+> **Fork 说明 / Fork notice**
+>
+> 本仓库是 **[@liuyu-f/dsh-plugin-session-cascade-delete](https://github.com/liuyu-f/dsh-plugin-session-cascade-delete)** 的 fork。
+> 原作者：**liuyu-f**；上游 npm 包：`@liuyu-f/dsh-plugin-session-cascade-delete`。
+>
+> 这里额外带一个修复：**删除子代理会话后，父会话里仍然显示它**——根因是父会话日志的
+> `subagent/catalog` 事实只增不减，而客户端对 durable subagent 的 `api-session/removed`
+> 只做「未运行」降级。修复已提交上游 **issue #5 / PR #6**（尚未合并）。
+>
+> 另外包含上游已合并的 DSH 0.3.x 鉴权修复（`connection.admit`，上游 PR #4）与本修复的
+> 运行时补丁脚本；`engines.dsh` 已放宽到 `>=0.2.0-rc.0 <0.4.0-0`，可直接在 0.3.x 上安装。
+> 上游合并 #6 并发新版后，请优先使用上游包。
+>
+> This is a fork of liuyu-f's plugin. It carries the merged DSH 0.3.x authentication fix and the
+> subagent-catalog removal fix proposed in upstream PR #6 (issue #5). Prefer the upstream package once #6 lands.
 [![npm](https://img.shields.io/npm/v/@liuyu-f/dsh-plugin-session-cascade-delete)](https://www.npmjs.com/package/@liuyu-f/dsh-plugin-session-cascade-delete)
 [![license](https://img.shields.io/npm/l/@liuyu-f/dsh-plugin-session-cascade-delete)](LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-blue)](https://github.com/topics/dsh-plugin)
